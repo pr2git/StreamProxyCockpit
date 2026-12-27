@@ -64,7 +64,8 @@ _PLAYER_ACTIVE = 15.0          # a playlist asked for this recently: a player is
 _MAX_READY = 40                # segments kept per channel; a reader further behind is moved forward
 _REPEAT_WINDOW = 3             # a segment that is the same as one of this many before it was sent twice, see _is_repeat
 _RESTART_WINDOW = 8            # segments that are remembered for the case that the CDN starts its numbering again
-_CATCH_UP_SECONDS = 40.0       # a player that has this much left to fetch is given one ad clip less, see _hold_clip
+_CATCH_UP_SECONDS = 55.0       # a player that has this much left to fetch is given one ad clip less, see _hold_clip: nothing is published
+#                              # for up to 40s meanwhile, and the CDN may stall for 15s on top (40 left a player nothing to fetch)
 _CLIP_MAX_SECONDS = 35.0       # ... of this length at most
 _IDLE_TIMEOUT = 60.0           # seconds without a request or reader before the poller stops
 _STALL_LIMIT = 90.0            # seconds without a new segment before the poller gives up
